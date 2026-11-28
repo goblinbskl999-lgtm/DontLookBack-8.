@@ -42,6 +42,34 @@ jobs:
           if "pluginManagement" not in s:
               p.write_text(block + s)
           PY
+                - name: Fix Forge 1.21 entity tick events
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["PROJECT_DIR"]) / "src/main/java/com/example/dontlookback"
+
+          p = root / "BlackStains.java"
+          s = p.read_text()
+          s = s.replace(
+              "import net.minecraftforge.event.TickEvent;\n",
+              "import net.minecraftforge.event.TickEvent;\nimport net.minecraftforge.event.entity.living.LivingEvent;\n"
+          )
+          s = s.replace("TickEvent.EntityTickEvent event", "LivingEvent.LivingTickEvent event")
+          s = s.replace("        if (event.phase != TickEvent.Phase.END) return;\n", "")
+          p.write_text(s)
+
+          p = root / "PossessionEvents.java"
+          s = p.read_text()
+          s = s.replace(
+              "import net.minecraftforge.eventbus.api.SubscribeEvent;\n",
+              "import net.minecraftforge.event.entity.living.LivingEvent;\nimport net.minecraftforge.eventbus.api.SubscribeEvent;\n"
+          )
+          s = s.replace("TickEvent.EntityTickEvent event", "LivingEvent.LivingTickEvent event")
+          s = s.replace("        if (event.phase != TickEvent.Phase.END) return;\n", "")
+          p.write_text(s)
+          PY
       - name: Fix build.gradle syntax
         run: |
           python3 - <<'PY'
