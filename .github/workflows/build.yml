@@ -1,24 +1,42 @@
 name: "Не оглядывайся назад"
+
 on:
 push:
 workflow_dispatch:
+
 permissions:
 contents: read
+
 jobs:
 build:
 runs-on: ubuntu-latest
 steps:
 - name: Download source
 uses: actions/checkout@v4
-- name: Extract source archive
-   run: |  
-      unzip -q DontLookBack-Forge-1.21-v8-alpha2-fixed-source.zip. -d source  
-      BUILD_FILE=$(find source -name build.gradle -print -quit)  
-      if [ -z "$BUILD_FILE" ]; then  
-        echo "build.gradle not found"  
-        exit 1  
-      fi  
-      echo "PROJECT_DIR=$(dirname "$BUILD_FILE")" >> "$GITHUB_ENV"  
+
+  - name: Extract source archive
+    shell: bash
+    run: |
+      set -e
+      ZIP="DontLookBack-Forge-1.21-v8-alpha2-fixed-source.zip"
+
+      if [ ! -f "$ZIP" ]; then
+        echo "ZIP archive not found!"
+        find . -type f -iname "*.zip"
+        exit 1
+      fi
+
+      mkdir -p source
+      unzip -q "$ZIP" -d source
+
+      BUILD_FILE=$(find source -name build.gradle -print -quit)
+
+      if [ -z "$BUILD_FILE" ]; then
+        echo "build.gradle not found!"
+        exit 1
+      fi
+
+      echo "PROJECT_DIR=$(dirname "$BUILD_FILE")" >> "$GITHUB_ENV"
   - name: Configure Forge Maven  
     run: |  
       python3 - <<'PY'  
