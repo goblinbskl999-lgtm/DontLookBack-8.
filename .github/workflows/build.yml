@@ -1,4 +1,4 @@
-name: DontLookBack
+name: "Не оглядывайся назад"
 on:
   push:
   workflow_dispatch:
