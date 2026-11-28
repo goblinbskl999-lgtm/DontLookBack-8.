@@ -73,9 +73,9 @@ jobs:
         run: gradle --no-daemon build
         working-directory: ${{ env.PROJECT_DIR }}
 
-      - name: Upload JAR
+            - name: Upload JAR
         uses: actions/upload-artifact@v4
-        
-          name: 
+        with:
+          name: DontLookBack-8-alpha2
           path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
           if-no-files-found: error
