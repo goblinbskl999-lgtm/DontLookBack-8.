@@ -1,5 +1,4 @@
 name: DontLookBack
-
 on:
   push:
   workflow_dispatch:
