@@ -23,6 +23,25 @@ jobs:
             exit 1
           fi
           echo "PROJECT_DIR=$(dirname "$BUILD_FILE")" >> "$GITHUB_ENV"
+      - name: Configure Forge Maven
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          p = Path(os.environ["PROJECT_DIR"]) / "settings.gradle"
+          s = p.read_text()
+          block = """pluginManagement {
+              repositories {
+                  maven { url = 'https://maven.minecraftforge.net/' }
+                  gradlePluginPortal()
+              }
+          }
+
+          """
+          if "pluginManagement" not in s:
+              p.write_text(block + s)
+          PY
       - name: Fix build.gradle syntax
         run: |
           python3 - <<'PY'
