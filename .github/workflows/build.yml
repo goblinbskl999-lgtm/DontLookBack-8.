@@ -46,7 +46,6 @@ jobs:
           python3 - <<'PY'
           import os
           from pathlib import Path
-
           root = Path(os.environ["PROJECT_DIR"]) / "src/main/java/com/example/dontlookback"
           p = root / "BlackStains.java"
           s = p.read_text()
