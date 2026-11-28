@@ -10,9 +10,9 @@ build:
 runs-on: ubuntu-latest
 steps:
 - name: Download source
-  - name: Extract source archive
-    shell: bash
-    run: |
+- name: Extract source archive
+shell: bash
+run: |
       set -e
       ZIP="DontLookBack-Forge-1.21-v8-alpha2-fixed-source.zip"
 
