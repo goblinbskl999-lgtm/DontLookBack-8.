@@ -41,8 +41,8 @@ jobs:
           if "pluginManagement" not in s:
               p.write_text(block + s)
           PY
-                - name: Fix Forge 1.21 entity tick events.       
-          run: |
+          - name: Fix Forge 1.21 entity tick events
+          run: | 
           python3 - <<'PY'
           import os
           from pathlib import Path
