@@ -2,16 +2,14 @@ name: "Не оглядывайся назад"
 on:
 push:
 workflow_dispatch:
-
 permissions:
 contents: read
-
 jobs:
 build:
 runs-on: ubuntu-latest
 steps:
 - name: Download source
-uses: actions/checkout@v4 
+uses: actions/checkout@v4
 - name: Extract source archive
    run: |  
       unzip -q DontLookBack-Forge-1.21-v8-alpha2-fixed-source.zip. -d source  
