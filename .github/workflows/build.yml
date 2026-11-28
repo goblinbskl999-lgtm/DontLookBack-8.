@@ -1,4 +1,4 @@
-name: DontLookBack
+name: DontLookBack-8-alpha2.
 on:
   push:
   workflow_dispatch:
