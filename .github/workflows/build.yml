@@ -16,7 +16,7 @@ jobs:
 
       - name: Extract source archive
         run: |
-          unzip -q DontLookBack-Forge-1.21-v8-alpha2-source.zip -d source
+          unzip -q DontLookBack-Forge-1.21-v8-alpha2-fixed-source.zip -d source
           BUILD_FILE=$(find source -name build.gradle -print -quit)
           if [ -z "$BUILD_FILE" ]; then
             echo "build.gradle not found"
@@ -75,7 +75,7 @@ jobs:
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
-        with:
-          name: DontLookBack-8-alpha2
+        
+          name: 
           path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
           if-no-files-found: error
